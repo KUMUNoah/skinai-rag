@@ -19,7 +19,7 @@ def run_pipeline(metadata: dict, description: str, cnn_prediction: dict) -> dict
     Returns:
         dict with keys: cnn_prediction, retrieved_diseases, explanation, sources
     """
-    chunks = retrieve(metadata, description)
+    chunks = retrieve(metadata, description, cnn_prediction)
 
     explanation = generate_response(description, metadata, cnn_prediction, chunks)
 

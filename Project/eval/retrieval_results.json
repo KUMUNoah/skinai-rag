@@ -1,0 +1,126 @@
+{
+  "n_test": 356,
+  "cnn_accuracy": 0.7612359550561798,
+  "runs": [
+    {
+      "query": "metadata_only",
+      "method": "dense",
+      "ms_per_query": 16.1,
+      "precision@5": 0.22,
+      "hit@1": 0.275,
+      "mrr@5": 0.419
+    },
+    {
+      "query": "metadata_only",
+      "method": "bm25",
+      "ms_per_query": 0.2,
+      "precision@5": 0.2,
+      "hit@1": 0.171,
+      "mrr@5": 0.378
+    },
+    {
+      "query": "metadata_only",
+      "method": "hybrid",
+      "ms_per_query": 15.2,
+      "precision@5": 0.228,
+      "hit@1": 0.258,
+      "mrr@5": 0.454
+    },
+    {
+      "query": "metadata_only",
+      "method": "hybrid_rerank",
+      "ms_per_query": 203.4,
+      "precision@5": 0.235,
+      "hit@1": 0.253,
+      "mrr@5": 0.445
+    },
+    {
+      "query": "metadata_only",
+      "method": "dense_medcpt",
+      "ms_per_query": 645.9,
+      "precision@5": 0.267,
+      "hit@1": 0.315,
+      "mrr@5": 0.489
+    },
+    {
+      "query": "metadata+cnn_label",
+      "method": "dense",
+      "ms_per_query": 16.3,
+      "precision@5": 0.692,
+      "hit@1": 0.753,
+      "mrr@5": 0.77
+    },
+    {
+      "query": "metadata+cnn_label",
+      "method": "bm25",
+      "ms_per_query": 0.2,
+      "precision@5": 0.283,
+      "hit@1": 0.506,
+      "mrr@5": 0.634
+    },
+    {
+      "query": "metadata+cnn_label",
+      "method": "hybrid",
+      "ms_per_query": 14.3,
+      "precision@5": 0.581,
+      "hit@1": 0.537,
+      "mrr@5": 0.657
+    },
+    {
+      "query": "metadata+cnn_label",
+      "method": "hybrid_rerank",
+      "ms_per_query": 199.7,
+      "precision@5": 0.562,
+      "hit@1": 0.444,
+      "mrr@5": 0.617
+    },
+    {
+      "query": "metadata+cnn_label",
+      "method": "dense_medcpt",
+      "ms_per_query": 607.7,
+      "precision@5": 0.542,
+      "hit@1": 0.607,
+      "mrr@5": 0.707
+    },
+    {
+      "query": "metadata+true_label",
+      "method": "dense",
+      "ms_per_query": 15.2,
+      "precision@5": 0.839,
+      "hit@1": 0.93,
+      "mrr@5": 0.956
+    },
+    {
+      "query": "metadata+true_label",
+      "method": "bm25",
+      "ms_per_query": 0.2,
+      "precision@5": 0.317,
+      "hit@1": 0.587,
+      "mrr@5": 0.705
+    },
+    {
+      "query": "metadata+true_label",
+      "method": "hybrid",
+      "ms_per_query": 16.1,
+      "precision@5": 0.689,
+      "hit@1": 0.663,
+      "mrr@5": 0.786
+    },
+    {
+      "query": "metadata+true_label",
+      "method": "hybrid_rerank",
+      "ms_per_query": 176.8,
+      "precision@5": 0.675,
+      "hit@1": 0.573,
+      "mrr@5": 0.763
+    },
+    {
+      "query": "metadata+true_label",
+      "method": "dense_medcpt",
+      "ms_per_query": 600.9,
+      "precision@5": 0.625,
+      "hit@1": 0.691,
+      "mrr@5": 0.794
+    }
+  ]
+}
