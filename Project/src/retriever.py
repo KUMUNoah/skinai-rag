@@ -17,7 +17,16 @@ def _get_resources():
     return _model, _index
 
 
-def query_builder(metadata: dict, symptoms_description: str) -> str:
+DISEASE_NAMES = {
+    'ACK': 'actinic keratosis',
+    'BCC': 'basal cell carcinoma',
+    'MEL': 'melanoma',
+    'NEV': 'melanocytic nevus',
+    'SCC': 'squamous cell carcinoma',
+    'SEK': 'seborrheic keratosis',
+}
+
+def query_builder(metadata: dict, symptoms_description: str, predicted_label: str = None) -> str:
     symptoms = []
     if metadata.get('itch') == 1:      symptoms.append('itching')
     if metadata.get('bleed') == 1:     symptoms.append('bleeding')
@@ -37,11 +46,16 @@ def query_builder(metadata: dict, symptoms_description: str) -> str:
         query += " personal history of skin cancer"
     if symptoms_description:
         query += f" Patient description: {symptoms_description}"
-    
+    # The CNN's predicted class is the strongest signal for which disease's
+    # knowledge to retrieve (see Project/eval/retrieval_eval.py)
+    if predicted_label:
+        query += f" Suspected diagnosis: {DISEASE_NAMES.get(predicted_label, predicted_label)}"
+
     return query
 
-def retrieve(metadata: dict, symptoms_description: str, top_k=5):
-    query = query_builder(metadata, symptoms_description)
+def retrieve(metadata: dict, symptoms_description: str, cnn_prediction: dict = None, top_k=5):
+    predicted_label = cnn_prediction["label"] if cnn_prediction else None
+    query = query_builder(metadata, symptoms_description, predicted_label)
     # Initialize Pinecone client
     model, index = _get_resources()
     # Create embedding for the query
